@@ -1,49 +1,89 @@
 import { useEffect, useRef, useState } from 'react';
 import { profile } from '../data/profile.js';
 import useMediaQuery from '../hooks/useMediaQuery.js';
+import { asset } from '../utils/asset.js';
 
-const navLinks = [
-  ['#work', 'Projects'], ['#experience', 'Experience'], ['#toolkit', 'Toolkit'], ['#contact', 'Contact'],
+const NAV_LINKS = [
+  { href: '#work', label: 'Projects' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#toolkit', label: 'Toolkit' },
+  { href: '#contact', label: 'Contact', highlight: true },
 ];
 
 export default function Header() {
-  const small = useMediaQuery('(max-width: 680px)');
-  const [open, setOpen] = useState(false);
-  const menuButton = useRef(null);
-  useEffect(() => { if (!small) setOpen(false); }, [small]);
+  const isMobile = useMediaQuery('(max-width: 680px)');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef(null);
+
+  // Give the header a soft shadow once the page has scrolled.
   useEffect(() => {
-    if (!small || !open) return;
+    const update = () => setScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+
+  // The menu only exists on small screens; close it when the screen grows.
+  useEffect(() => {
+    if (!isMobile) setMenuOpen(false);
+  }, [isMobile]);
+
+  // Escape closes the open menu and returns focus to its button.
+  useEffect(() => {
+    if (!menuOpen) return;
+
     const closeOnEscape = (event) => {
-      if (event.key === 'Escape') {
-        setOpen(false);
-        menuButton.current?.focus();
-      }
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
     };
+
     window.addEventListener('keydown', closeOnEscape);
     return () => window.removeEventListener('keydown', closeOnEscape);
-  }, [small, open]);
+  }, [menuOpen]);
 
-  function navigate(href) {
-    if (!small) return;
+  function handleNavClick(href) {
+    if (!isMobile) return;
+    // Move keyboard focus to the section too, so screen readers follow along.
     document.getElementById(href.slice(1))?.focus({ preventScroll: true });
-    setOpen(false);
+    setMenuOpen(false);
   }
 
   return (
-    <header className="header">
+    <header className={scrolled ? 'header is-scrolled' : 'header'}>
       <div className="wrap header-inner">
-        <a className="brand" href="#top" aria-label={profile.name + ' home'}>
-          <img src={import.meta.env.BASE_URL + 'brand/bibekjena-icon.webp'} alt="" width="46" height="46" />
-          <span>{profile.domain}<small>ENGINEERING PORTFOLIO</small></span>
+        <a className="brand" href="#top" aria-label={`${profile.name} home`}>
+          <img src={asset('brand/bibekjena-icon.webp')} alt="" width="46" height="46" />
+          <span>
+            {profile.domain}
+            <small>ENGINEERING PORTFOLIO</small>
+          </span>
         </a>
-        {small && (
-          <button ref={menuButton} className="menu" type="button" aria-controls="nav" aria-expanded={open} onClick={() => setOpen(!open)}>
+
+        {isMobile && (
+          <button
+            ref={menuButtonRef}
+            className="menu"
+            type="button"
+            aria-controls="nav"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
             Menu
           </button>
         )}
-        <nav id="nav" aria-label="Main navigation" hidden={small && !open}>
-          {navLinks.map(([href, label]) => (
-            <a key={href} className={href === '#contact' ? 'nav-cta' : undefined} href={href} onClick={() => navigate(href)}>{label}</a>
+
+        <nav id="nav" aria-label="Main navigation" hidden={isMobile && !menuOpen}>
+          {NAV_LINKS.map(({ href, label, highlight }) => (
+            <a
+              key={href}
+              href={href}
+              className={highlight ? 'nav-cta' : undefined}
+              onClick={() => handleNavClick(href)}
+            >
+              {label}
+            </a>
           ))}
         </nav>
       </div>

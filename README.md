@@ -19,15 +19,16 @@ Open the **Local** URL Vite prints. Use `npm test` for the data checks.
 | --- | --- |
 | `src/data/profile.js` | Intro copy, experience, skills, and the three contact links |
 | `src/data/projects.js` | Project descriptions, stacks, categories, and public links |
-| `src/components/` | JSX for the header, hero, opening, projects, and profile sections |
-| `src/hooks/` | Responsive navigation state, motion settings, and reveal behavior |
-| `src/styles/styles.css` | Base page layout and responsive components |
-| `src/styles/brand.css` | Logo colors, motion, and the opening animation |
+| `src/components/` | One file per section: header, intro, hero, projects, experience, toolkit, contact, footer |
+| `src/hooks/` | Media queries, motion settings (pause, reduced motion, intro), and scroll reveals |
+| `src/styles/base.css` | Colour tokens, fonts, reset, and page width |
+| `src/styles/components.css` | Layout and look of every section, plus responsive rules |
+| `src/styles/motion.css` | Opening intro, page entrance, scroll reveals, and hover animation |
 | `public/brand/` | Optimized versions of your logo used by the website |
 | `original-assets/` | The unmodified original logo, kept outside the build |
 | `index.html` | Page title and social/search metadata |
 
-To add a project, copy the closest object in `projects.js`, give it a new ID, and use an existing group. Product cards accept `code`, `tone`, `links`, and optional `notes`. Tools/prototypes use the shorter card layout. The intro plays once per tab and can be replayed below the logo. The pause button and system reduced-motion preference suppress it.
+To add a project, copy the closest object in `projects.js`, give it a new ID, and use an existing group. Product cards accept `code`, `tone`, `art`, `links`, and optional `notes` (the options are listed at the top of `projects.js`). Tools/prototypes use the shorter card layout. The intro plays once per tab and can be replayed below the logo. The pause button and system reduced-motion preference suppress it.
 
 ## Production build and Netlify
 

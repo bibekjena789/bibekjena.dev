@@ -1,35 +1,41 @@
 import { useRef } from 'react';
+import Contact from './components/Contact.jsx';
+import Experience from './components/Experience.jsx';
+import Footer from './components/Footer.jsx';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
-import OpeningIntro, { ReadingProgress } from './components/OpeningIntro.jsx';
+import OpeningIntro from './components/OpeningIntro.jsx';
 import Projects from './components/Projects.jsx';
-import { Contact, Experience, Toolkit } from './components/ProfileSections.jsx';
-import { profile } from './data/profile.js';
-import usePortfolioMotion from './hooks/usePortfolioMotion.js';
+import ReadingProgress from './components/ReadingProgress.jsx';
+import Toolkit from './components/Toolkit.jsx';
+import useMotionSettings from './hooks/useMotionSettings.js';
 import useReveal from './hooks/useReveal.js';
 
 export default function App() {
-  const main = useRef(null);
-  const motion = usePortfolioMotion();
-  useReveal(main, motion.disabled);
+  const mainRef = useRef(null);
+  const motion = useMotionSettings();
+
+  useReveal(mainRef, motion.disabled);
 
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <OpeningIntro active={motion.intro} onDismiss={motion.dismiss} />
+
+      {/* The intro must come before the header and main: motion.css uses
+          sibling selectors to delay the page entrance while it plays. */}
+      <OpeningIntro active={motion.introActive} onFinish={motion.endIntro} />
       <ReadingProgress disabled={motion.disabled} />
       <Header />
-      <main id="main" ref={main} tabIndex={-1}>
+
+      <main id="main" ref={mainRef} tabIndex={-1}>
         <Hero motion={motion} />
         <Projects />
         <Experience />
         <Toolkit />
         <Contact />
       </main>
-      <footer className="wrap footer">
-        <span>{profile.domain} <span className="footer-sep">/</span> {profile.location}</span>
-        <a href="#top">Back to top</a>
-      </footer>
+
+      <Footer />
     </>
   );
 }

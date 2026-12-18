@@ -1,0 +1,330 @@
+/* ==========================================================================
+   Motion: opening intro, page entrance, scroll reveals and small hover
+   details. Everything here is switched off by the "Pause motion" button
+   (html.motion-off) and by the system "reduce motion" setting.
+   ========================================================================== */
+
+
+/* Opening intro ------------------------------------------------------------
+   About 2.6s, first visit per tab only:
+   0.1s  logo fades in        0.35s  name slides up out of a mask
+   0.6s  underline draws      0.95s  tagline appears
+   1.55s content fades out    1.7s   curtain lifts, teal layer follows
+   It never blocks input: any click, key or scroll skips it. */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  /* Does nothing visible; its animationend tells React the intro is over. */
+  animation: intro-timer 2.7s linear both;
+}
+
+.intro-curtain {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 40%, #1d4537, transparent 70%),
+    var(--forest);
+  animation: curtain-lift .85s var(--ease-in-out) 1.7s both;
+}
+
+.intro-curtain.accent {
+  background: var(--accent);
+  animation-delay: 1.84s;
+}
+
+.intro-content {
+  display: grid;
+  justify-items: center;
+  color: #f1fff7;
+  text-align: center;
+  animation: intro-content-out .45s ease-in 1.5s both;
+}
+
+.intro-logo {
+  width: 76px;
+  height: 76px;
+  border: 1px solid #ffffff2e;
+  border-radius: 16px;
+  background: #142f25;
+  box-shadow: 0 18px 40px -20px #000;
+  animation: intro-logo-in .7s var(--ease) .1s both;
+}
+
+.intro-name {
+  display: flex;
+  margin-top: 22px;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.06em;
+}
+
+.intro-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: .08em;
+}
+
+.intro-mask > span {
+  display: block;
+  animation: slide-up .8s cubic-bezier(.2, .8, .2, 1) .35s both;
+}
+
+.intro-mask + .intro-mask > span {
+  animation-delay: .47s;
+}
+
+.intro-tld {
+  color: var(--lime);
+}
+
+.intro-line {
+  width: min(180px, 50vw);
+  height: 1px;
+  margin-top: 16px;
+  background: linear-gradient(90deg, transparent, var(--lime), transparent);
+  transform-origin: center;
+  animation: draw-x .9s var(--ease-in-out) .6s both;
+}
+
+.intro-tagline {
+  margin-top: 14px;
+  font: 700 .72rem var(--font-mono);
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: #a9d8c4;
+  animation: tagline-in .7s var(--ease) .95s both;
+}
+
+/* While the intro is on screen, hold the page entrance until the curtain lifts. */
+.intro:not([hidden]) ~ .header,
+.intro:not([hidden]) ~ main {
+  --intro-offset: 1.75s;
+}
+
+
+/* Page entrance ------------------------------------------------------------ */
+
+.header {
+  animation: fade-down .6s var(--ease) var(--intro-offset, 0s) both;
+}
+
+.hero-kicker {
+  animation: fade-up .7s var(--ease) var(--intro-offset, 0s) both;
+}
+
+.hero-line > span {
+  animation: slide-up .95s cubic-bezier(.2, .8, .2, 1) calc(var(--intro-offset, 0s) + 80ms) both;
+}
+
+.hero-line + .hero-line > span {
+  animation-delay: calc(var(--intro-offset, 0s) + 190ms);
+}
+
+.hero .lead {
+  animation: fade-up .8s var(--ease) calc(var(--intro-offset, 0s) + 320ms) both;
+}
+
+.hero .actions {
+  animation: fade-up .8s var(--ease) calc(var(--intro-offset, 0s) + 420ms) both;
+}
+
+.logo-poster {
+  animation: poster-in 1s var(--ease) calc(var(--intro-offset, 0s) + 250ms) both;
+}
+
+/* The logo settles in, then floats very gently. */
+.brand-image {
+  animation:
+    logo-in .9s var(--ease) calc(var(--intro-offset, 0s) + 450ms) both,
+    float 7s ease-in-out calc(var(--intro-offset, 0s) + 1.4s) infinite;
+}
+
+/* Signals travel along the circuit every few seconds. */
+.circuit-signal {
+  animation: circuit-pulse 5.5s ease-out calc(var(--intro-offset, 0s) + 600ms) infinite;
+}
+
+.circuit-signal.teal {
+  animation-delay: calc(var(--intro-offset, 0s) + 1.9s);
+}
+
+.fact {
+  animation: fade-up .7s var(--ease) calc(var(--intro-offset, 0s) + 520ms) both;
+}
+
+.fact:nth-child(2) { animation-delay: calc(var(--intro-offset, 0s) + 600ms); }
+.fact:nth-child(3) { animation-delay: calc(var(--intro-offset, 0s) + 680ms); }
+
+
+/* Scroll reveals -----------------------------------------------------------
+   useReveal adds .is-pending to every .reveal element, then swaps it for
+   .is-visible when the element scrolls into view. The animation fills
+   "backwards" only, so hover effects still work once it has finished. */
+
+.reveal.is-pending {
+  opacity: 0;
+}
+
+.reveal.is-visible {
+  animation: reveal-up .8s var(--ease) var(--reveal-delay, 0ms) backwards;
+}
+
+/* Stagger cards that enter together. */
+.project-grid.featured .reveal:nth-child(even) { --reveal-delay: 90ms; }
+.project-grid.compact .reveal:nth-child(3n + 2) { --reveal-delay: 80ms; }
+.project-grid.compact .reveal:nth-child(3n) { --reveal-delay: 160ms; }
+.skills .reveal:nth-child(2) { --reveal-delay: 80ms; }
+.skills .reveal:nth-child(3) { --reveal-delay: 160ms; }
+.skills .reveal:nth-child(4) { --reveal-delay: 240ms; }
+
+.timeline-row.is-visible::before {
+  animation: line-sweep 1.2s var(--ease-in-out) .15s both;
+}
+
+/* A grid fades back in when a project filter shows it again. */
+.project-grid {
+  animation: fade-in .45s var(--ease);
+}
+
+
+/* Small hover details ------------------------------------------------------ */
+
+nav a:not(.nav-cta) {
+  position: relative;
+}
+
+nav a:not(.nav-cta)::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 280ms var(--ease);
+}
+
+nav a:not(.nav-cta):hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+
+/* Keyframes ---------------------------------------------------------------- */
+
+@keyframes intro-timer {
+  to { opacity: 1; }
+}
+
+@keyframes intro-logo-in {
+  from { opacity: 0; scale: .9; filter: blur(6px); }
+}
+
+@keyframes intro-content-out {
+  to { opacity: 0; translate: 0 -16px; }
+}
+
+@keyframes curtain-lift {
+  to { translate: 0 -100%; }
+}
+
+@keyframes slide-up {
+  from { translate: 0 105%; }
+}
+
+@keyframes draw-x {
+  from { transform: scaleX(0); }
+}
+
+@keyframes tagline-in {
+  from { opacity: 0; letter-spacing: .42em; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; translate: 0 18px; }
+}
+
+@keyframes fade-down {
+  from { opacity: 0; translate: 0 -12px; }
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; translate: 0 28px; }
+}
+
+@keyframes poster-in {
+  from { opacity: 0; translate: 0 24px; scale: .98; }
+}
+
+@keyframes logo-in {
+  from { opacity: 0; scale: .93; }
+}
+
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+
+@keyframes circuit-pulse {
+  0% { stroke-dashoffset: 26; opacity: 0; }
+  8% { opacity: 1; }
+  40% { opacity: 1; }
+  50%, 100% { stroke-dashoffset: -310; opacity: 0; }
+}
+
+@keyframes line-sweep {
+  0% { transform: scaleX(0); opacity: 1; }
+  65% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+
+/* Motion switched off ------------------------------------------------------ */
+
+html.motion-off {
+  scroll-behavior: auto;
+}
+
+html.motion-off *,
+html.motion-off *::before,
+html.motion-off *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+html.motion-off .intro,
+html.motion-off .reading-progress {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .intro,
+  .reading-progress,
+  .motion-toggle {
+    display: none !important;
+  }
+}

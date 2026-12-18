@@ -1,18 +1,35 @@
 import { useEffect } from 'react';
 
+/**
+ * Fades `.reveal` elements in as they scroll into view.
+ * Elements start as `.is-pending` (hidden) and become `.is-visible` once
+ * seen. If motion is off, or the browser lacks IntersectionObserver,
+ * nothing is hidden in the first place.
+ */
 export default function useReveal(rootRef, disabled) {
   useEffect(() => {
-    if (disabled || !rootRef.current || !('IntersectionObserver' in window)) return;
-    const elements = rootRef.current.querySelectorAll('.reveal:not(.entered)');
+    const root = rootRef.current;
+    if (disabled || !root || !('IntersectionObserver' in window)) return;
+
+    const pending = [...root.querySelectorAll('.reveal:not(.is-visible)')];
+
     const observer = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (isIntersecting) {
-          target.classList.add('entered');
-          observer.unobserve(target);
-        }
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.replace('is-pending', 'is-visible');
+        observer.unobserve(entry.target);
       }
-    }, { threshold: 0.14 });
-    elements.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    for (const element of pending) {
+      element.classList.add('is-pending');
+      observer.observe(element);
+    }
+
+    return () => {
+      observer.disconnect();
+      // If motion gets paused midway, make sure nothing is left invisible.
+      pending.forEach((element) => element.classList.remove('is-pending'));
+    };
   }, [rootRef, disabled]);
 }
