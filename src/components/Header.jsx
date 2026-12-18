@@ -54,7 +54,7 @@ export default function Header() {
     <header className={scrolled ? 'header is-scrolled' : 'header'}>
       <div className="wrap header-inner">
         <a className="brand" href="#top" aria-label={`${profile.name} home`}>
-          <img src={asset('brand/bibekjena-icon.webp')} alt="" width="46" height="46" />
+          <img src={asset('brand/bibekjena-emblem.png')} alt="" width="46" height="46" />
           <span>
             {profile.domain}
             <small>ENGINEERING PORTFOLIO</small>

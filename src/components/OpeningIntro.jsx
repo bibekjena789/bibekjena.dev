@@ -23,7 +23,7 @@ export default function OpeningIntro({ active, onFinish }) {
       <div className="intro-curtain accent" />
       <div className="intro-curtain">
         <div className="intro-content">
-          <img className="intro-logo" src={asset('brand/bibekjena-icon.webp')} alt="" width="76" height="76" />
+          <img className="intro-logo" src={asset('brand/bibekjena-emblem.png')} alt="" width="96" height="96" />
 
           <p className="intro-name">
             <span className="intro-mask"><span>{name}</span></span>

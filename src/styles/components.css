@@ -54,11 +54,11 @@
   line-height: 1.05;
 }
 
+/* The emblem is already round with a transparent outside; no box around it. */
 .brand img {
   display: block;
-  border: 1px solid #bfd3c7;
-  border-radius: 9px;
-  background: var(--white);
+  border-radius: 50%;
+  box-shadow: 0 4px 12px -6px #10231d80;
 }
 
 .brand small {
@@ -860,16 +860,37 @@ nav .nav-cta:hover,
     height: 40px;
   }
 
+  /* Open menu: a 2 x 2 grid of equal tiles with centred labels. */
   nav {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px 8px;
+    gap: 8px;
     width: 100%;
-    padding-bottom: 5px;
+    padding-block: 6px 8px;
   }
 
-  nav a {
+  nav a,
+  nav .nav-cta {
+    justify-content: center;
+    min-height: 46px;
     padding-inline: 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+  }
+
+  nav a:hover {
+    background: var(--accent-tint);
+  }
+
+  nav .nav-cta {
+    border-color: #72941d;
+    background: var(--lime);
+    color: #15220f;
+  }
+
+  nav .nav-cta:hover {
+    background: #ddff7a;
   }
 
   .hero {
