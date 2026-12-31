@@ -1,0 +1,11 @@
+dataset,source,source_url,rows_in_export,configured_target,configured_exclusions,qualification
+Diamonds,ggplot2/plotnine,https://ggplot2.tidyverse.org/reference/diamonds.html,53940,price,none,observational prices
+Texas_Housing,ggplot2/plotnine,https://ggplot2.tidyverse.org/reference/txhousing.html,7986,median,volume;date,city-month data; missing target rows removed; not a forecasting test
+California_Housing,scikit-learn,https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_california_housing.html,20640,MedHouseVal,none,spatial dependence possible
+Concrete,UCI,https://archive.ics.uci.edu/dataset/165,1030,Concrete compressive strength,none,materials experiments; check actual resolved target
+Airfoil,UCI,https://archive.ics.uci.edu/dataset/291,1503,Scaled sound pressure level,none,wind-tunnel tests; check actual resolved target
+Power_Plant,UCI,https://archive.ics.uci.edu/dataset/294,9568,PE,none,measurements over multiple years
+Bike_Sharing,UCI,https://archive.ics.uci.edu/dataset/275,17379,cnt,casual;registered;instant;dteday,hourly count; random splits not future forecasting
+Energy_Efficiency,UCI,https://archive.ics.uci.edu/dataset/242,768,Y1,Y2,building simulations; not measured real-world observations
+Appliances_Energy,UCI,https://archive.ics.uci.edu/dataset/374,19735,Appliances,date;rv1;rv2,time-dependent household sensor readings
+Wine_Quality,UCI,https://archive.ics.uci.edu/dataset/186,6497,quality,none,ordinal rating treated as regression; exact merged version to be documented

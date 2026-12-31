@@ -1,0 +1,7 @@
+# Rights, attribution and publication review
+
+The proposed MIT license is for original software and its associated code documentation (src/, notebooks/, and software instructions). It permits modification and commercial reuse subject to retaining the notice. Confirm that you have the rights to grant this license and agree to its terms before making the repository public. Copyright and ownership of third-party components are not asserted.
+
+The working paper, experimental data and figures (paper/, results/, graphs/, verification/) are not automatically granted the software license; respect any applicable rights and source terms. The data sources and their original attribution links are in dataset_sources.csv. Public accessibility alone does not establish that a dataset can be redistributed or relicensed. This release stores aggregate metric exports, not raw third-party datasets.
+
+The research hypothesis was developed with AI assistance, including code, manuscript preparation, and mathematical/aggregate-result checking. The archive documents an exploratory benchmark supplied by the researcher. Before public release, review the manuscript, authorship and affiliations, all external source terms, the accuracy of the methods/results, and any applicable AI disclosure rules. No DOI, institutional affiliation, ORCID, journal acceptance or verified originality is asserted. Add an actual ORCID and permanent repository/DOI identifiers to the citation file only when verified.

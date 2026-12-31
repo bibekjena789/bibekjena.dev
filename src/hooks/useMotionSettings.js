@@ -34,9 +34,9 @@ function isFirstVisitThisTab() {
  * One place for everything motion-related:
  *  - respects the system "reduce motion" setting
  *  - remembers the visitor's own pause/resume choice
- *  - decides whether the opening intro should play
+ *  - decides whether the opening intro should play (pages without one pass intro: false)
  */
-export default function useMotionSettings() {
+export default function useMotionSettings({ intro = true } = {}) {
   const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   const [paused, setPaused] = useState(readPausedPreference);
   const [introActive, setIntroActive] = useState(false);
@@ -50,10 +50,10 @@ export default function useMotionSettings() {
     if (introChecked.current) return;
     introChecked.current = true;
 
-    if (!disabled && !window.location.hash && isFirstVisitThisTab()) {
+    if (intro && !disabled && !window.location.hash && isFirstVisitThisTab()) {
       setIntroActive(true);
     }
-  }, [disabled]);
+  }, [disabled, intro]);
 
   // CSS reads this class to switch every animation off.
   useEffect(() => {

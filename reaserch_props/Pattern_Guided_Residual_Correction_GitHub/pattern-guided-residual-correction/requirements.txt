@@ -1,0 +1,10 @@
+# Compatible requirements, not a lock of the original Kaggle environment.
+numpy>=1.24
+pandas>=1.5
+matplotlib>=3.7
+scikit-learn>=1.2
+threadpoolctl>=3.1
+ucimlrepo>=0.0.7
+plotnine>=0.12
+ipython>=8
+jupyterlab>=4

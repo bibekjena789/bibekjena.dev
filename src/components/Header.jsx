@@ -5,12 +5,16 @@ import { asset } from '../utils/asset.js';
 
 const NAV_LINKS = [
   { href: '#work', label: 'Projects' },
+  { href: './research.html', label: 'Research' },
   { href: '#experience', label: 'Experience' },
   { href: '#toolkit', label: 'Toolkit' },
   { href: '#contact', label: 'Contact', highlight: true },
 ];
 
-export default function Header() {
+// `section` is the current page's nav label on pages other than the home page.
+export default function Header({ section }) {
+  // Section links need the home page in front of them everywhere else.
+  const toHref = (href) => (section && href.startsWith('#') ? `./${href}` : href);
   const isMobile = useMediaQuery('(max-width: 680px)');
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -44,7 +48,7 @@ export default function Header() {
   }, [menuOpen]);
 
   function handleNavClick(href) {
-    if (!isMobile) return;
+    if (!isMobile || section || !href.startsWith('#')) return;
     // Move keyboard focus to the section too, so screen readers follow along.
     document.getElementById(href.slice(1))?.focus({ preventScroll: true });
     setMenuOpen(false);
@@ -53,7 +57,7 @@ export default function Header() {
   return (
     <header className={scrolled ? 'header is-scrolled' : 'header'}>
       <div className="wrap header-inner">
-        <a className="brand" href="#top" aria-label={`${profile.name} home`}>
+        <a className="brand" href={toHref('#top')} aria-label={`${profile.name} home`}>
           <img src={asset('brand/bibekjena-emblem.png')} alt="" width="46" height="46" />
           <span>
             {profile.domain}
@@ -78,7 +82,8 @@ export default function Header() {
           {NAV_LINKS.map(({ href, label, highlight }) => (
             <a
               key={href}
-              href={href}
+              href={toHref(href)}
+              aria-current={label === section ? 'true' : undefined}
               className={highlight ? 'nav-cta' : undefined}
               onClick={() => handleNavClick(href)}
             >

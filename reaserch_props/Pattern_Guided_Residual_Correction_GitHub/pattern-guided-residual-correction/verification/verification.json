@@ -1,0 +1,72 @@
+{
+  "passed_checks": [
+    {
+      "check": "Exactly 10 datasets and 500 model-run records",
+      "status": "PASS"
+    },
+    {
+      "check": "Unique dataset, seed, model keys",
+      "status": "PASS"
+    },
+    {
+      "check": "Every dataset has all five models on seeds 0\u20139",
+      "status": "PASS"
+    },
+    {
+      "check": "Stable positive dataset row counts",
+      "status": "PASS"
+    },
+    {
+      "check": "Finite RMSE, MAE and R2; nonnegative errors; R2 <= 1",
+      "status": "PASS"
+    },
+    {
+      "check": "MAE never exceeds RMSE",
+      "status": "PASS"
+    },
+    {
+      "check": "Implied target variance agrees across models per split",
+      "status": "PASS"
+    },
+    {
+      "check": "Saved means and sample standard deviations match all run metrics",
+      "status": "PASS"
+    },
+    {
+      "check": "Residual sign balanced accuracy in [0,1], identical for both variants and missing for baselines",
+      "status": "PASS"
+    },
+    {
+      "check": "All 60 percentage improvements and split win counts match",
+      "status": "PASS"
+    },
+    {
+      "check": "No dataset failures listed in export",
+      "status": "PASS"
+    }
+  ],
+  "n_datasets": 10,
+  "model_records": 500,
+  "dataset_splits": 100,
+  "total_dataset_rows": 139046,
+  "updated_wins_all_three_splits": 88,
+  "updated_wins_original_splits": 100,
+  "updated_dataset_wins_all_three": 9,
+  "macro_mean_updated_gain_pct": {
+    "OLS": 6.5409347918997325,
+    "L1": 6.731478808129067,
+    "L2": 6.560509814693013
+  },
+  "sha256": {
+    "comparisons.csv": "a9345c48502b23ea433396672a1c8a99d3a646fcb16f098e2cebf96d6432339d",
+    "failures.csv": "c70d8ce6693282ba1ee969307674f12d9feb8aaf4230507db85ac62e73ff7a37",
+    "summary.csv": "848836cad1eeb55ddf64bfaa00985255f3611531f466ad88ae07d17bb7933073",
+    "runs.csv": "2670b070e4dfc1b821b6e34837c3c7fab60ea77ce156ee4b581da886ad7bc5dd"
+  },
+  "not_verified": [
+    "Raw target/prediction arrays absent; metrics checked for aggregate consistency only.",
+    "Independent retraining not performed here; exact versions, split identifiers and Kaggle logs are absent.",
+    "Time/group dependence, duplicate rows, target availability, and nonlinear baselines require independent audits.",
+    "No confirmatory significance claim; repeated holdout splits overlap."
+  ]
+}

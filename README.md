@@ -19,6 +19,8 @@ Open the **Local** URL Vite prints. Use `npm test` for the data checks.
 | --- | --- |
 | `src/data/profile.js` | Intro copy, experience, skills, and the three contact links |
 | `src/data/projects.js` | Project descriptions, stacks, categories, and public links |
+| `src/data/research.js` | The list of research proposals shown on the home and Research pages |
+| `src/research/` | The residual correction page: text, equations, charts, and simulation |
 | `src/components/` | One file per section: header, intro, hero, projects, experience, toolkit, contact, footer |
 | `src/hooks/` | Media queries, motion settings (pause, reduced motion, intro), and scroll reveals |
 | `src/styles/base.css` | Colour tokens, fonts, reset, and page width |
@@ -29,6 +31,12 @@ Open the **Local** URL Vite prints. Use `npm test` for the data checks.
 | `index.html` | Page title and social/search metadata |
 
 To add a project, copy the closest object in `projects.js`, give it a new ID, and use an existing group. Product cards accept `code`, `tone`, `art`, `links`, and optional `notes` (the options are listed at the top of `projects.js`). Tools/prototypes use the shorter card layout. The intro plays once per tab and can be replayed below the logo. The pause button and system reduced-motion preference suppress it.
+
+## Research pages
+
+`research.html` lists the proposals and `residual-correction.html` is the first one. The charts read `src/data/residual-correction.json`, which is already saved in the project. The website does not need the `reaserch_props/` folder: you can delete it before uploading. Keep a copy elsewhere, because `npm run research:sync` needs it to rebuild the data if the research changes.
+
+To add a proposal, create its HTML file and entry script, add the file to `vite.config.js`, and add an entry to `src/data/research.js`.
 
 ## Production build and Netlify
 

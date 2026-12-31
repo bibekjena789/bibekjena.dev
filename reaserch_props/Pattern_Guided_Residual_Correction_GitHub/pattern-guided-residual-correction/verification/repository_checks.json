@@ -1,0 +1,14 @@
+{
+  "checks": {
+    "archived_results_audit": "PASS (11 checks, 500 rows, 100 splits)",
+    "original_evidence_file_bytes": "PASS (proposal PDF/DOCX, result CSVs, all submitted plots)",
+    "notebook_training_code_parity": "PASS (only output path and explanatory markdown changed; output cells cleared)",
+    "notebook_and_python_syntax": "PASS",
+    "citation_yaml_and_readme_relative_links": "PASS",
+    "relocated_audit_notebook_execution": "PASS (executed code cells in isolated copy; produced graph PDF)",
+    "data_sources": "10 links retained from supplied benchmark",
+    "independent_raw_data_retraining": "NOT PERFORMED",
+    "github_actions_remote_execution": "NOT PERFORMED (local equivalent passed)"
+  },
+  "note": "Packaging checks only; no new accuracy or generalization claims."
+}

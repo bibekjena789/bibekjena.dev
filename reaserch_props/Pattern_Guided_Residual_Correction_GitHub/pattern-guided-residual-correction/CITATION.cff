@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark, please cite this version and identify the datasets used."
+type: software
+title: "Pattern-Guided Residual Correction for Regression with Nonlinear Error Structures"
+authors:
+  - family-names: Jena
+    given-names: Bibek
+version: "0.1.0"
+abstract: "An exploratory benchmark of fixed-RMSE and probability-weighted residual correction compared with ordinary least squares, Lasso and Ridge on ten public datasets."
+keywords:
+  - machine-learning
+  - regression
+  - residual-correction
+  - regularization
+  - reproducibility
+license: MIT

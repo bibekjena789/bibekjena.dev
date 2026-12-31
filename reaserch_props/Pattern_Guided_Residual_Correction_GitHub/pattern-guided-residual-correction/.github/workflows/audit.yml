@@ -1,0 +1,19 @@
+name: Audit archived benchmark
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install aggregate-audit dependencies
+        run: python -m pip install numpy pandas
+      - name: Check archived evidence
+        run: python src/audit_results.py

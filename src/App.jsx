@@ -7,6 +7,7 @@ import Hero from './components/Hero.jsx';
 import OpeningIntro from './components/OpeningIntro.jsx';
 import Projects from './components/Projects.jsx';
 import ReadingProgress from './components/ReadingProgress.jsx';
+import ResearchPreview from './components/ResearchPreview.jsx';
 import Toolkit from './components/Toolkit.jsx';
 import useMotionSettings from './hooks/useMotionSettings.js';
 import useReveal from './hooks/useReveal.js';
@@ -30,6 +31,7 @@ export default function App() {
       <main id="main" ref={mainRef} tabIndex={-1}>
         <Hero motion={motion} />
         <Projects />
+        <ResearchPreview />
         <Experience />
         <Toolkit />
         <Contact />

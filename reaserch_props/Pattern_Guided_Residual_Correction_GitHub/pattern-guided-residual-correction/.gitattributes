@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# Preserve the original evidence bytes and binary artifacts
+results/*.csv -text
+*.pdf binary
+*.png binary
+*.docx binary

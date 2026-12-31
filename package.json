@@ -10,9 +10,11 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test"
+    "test": "node --test",
+    "research:sync": "node scripts/sync-research.mjs"
   },
   "dependencies": {
+    "katex": "^0.19.6",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
