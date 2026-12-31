@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-const CITATION = 'Jena, B. (2026). Pattern-Guided Residual Correction for Regression with Nonlinear Error Structures (version 0.1.0). Working proposal.';
+const CITATION = 'Jena, B. (2026). Pattern-Guided Residual Correction for Regression with Nonlinear Error Structures (version 0.1.0). Zenodo. https://doi.org/10.5281/zenodo.25830544';
 
 export default function CopyCitation() {
   const [status, setStatus] = useState('');

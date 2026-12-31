@@ -6,6 +6,7 @@ import { CompleteTable, DatasetExplorer, Results, SignChart, SourcesTable } from
 import CopyCitation from './CopyCitation.jsx';
 import license from './LICENSE.txt?raw';
 import MethodAnimation from './MethodAnimation.jsx';
+import Publication from './Publication.jsx';
 import RuleExplorer from './RuleExplorer.jsx';
 import Simulation from './Simulation.jsx';
 import { formatPercent, LINEAR, mean, meanGain, splitWins } from './stats.js';
@@ -19,9 +20,12 @@ const jointWins = datasets.reduce((sum, d) => sum + splitWins(d, 'Updated', LINE
 const average = (model, baseline) => mean(datasets.map((d) => meanGain(d, model, baseline)));
 const totalRows = datasets.reduce((sum, d) => sum + d.rows, 0);
 
+const totalRuns = datasets.reduce((sum, d) => sum + Object.values(d.models).reduce((n, m) => n + m.RMSE.length, 0), 0);
+
 const PDF = asset('research/Residual_Correction_Research_Proposal.pdf');
 
 const CONTENTS = [
+  ['publication', 'Publication'],
   ['problem', 'Problem'],
   ['method', 'Method'],
   ['rule', 'Try the rule'],
@@ -88,6 +92,17 @@ export default function ProposalPage() {
           {CONTENTS.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
         </div>
       </nav>
+
+      <Section id="publication" title="Research publication">
+        <Publication
+          proposal={proposal}
+          facts={[
+            ['Datasets', datasets.length],
+            ['Model runs', totalRuns],
+            ['Source observations', totalRows.toLocaleString('en-US')],
+          ]}
+        />
+      </Section>
 
       <Section
         id="problem" title="A straight line misses in a pattern"
@@ -255,6 +270,7 @@ export default function ProposalPage() {
             <div className="panel">
               <h3>Still open</h3>
               <ul>
+                <li><strong>Equal training data.</strong> The baselines learn from about 50% of the rows, while the corrections also use the 25% calibration rows. Part of the gain may come from that extra data.</li>
                 <li><strong>Nonlinear models.</strong> Gradient boosting, random forests, splines and direct residual regression still need to be compared.</li>
                 <li><strong>Novelty.</strong> Boosting already models residuals in stages, and a focused literature search has not been done.</li>
                 <li><strong>Significance.</strong> The ten splits reuse the same rows, so they are not independent studies.</li>
@@ -267,7 +283,7 @@ export default function ProposalPage() {
               <ol>
                 <li>Fix the datasets, main measure and success threshold before running anything.</li>
                 <li>Save dataset versions, row numbers, predictions and probabilities for every split.</li>
-                <li>Add strong nonlinear baselines and direct residual regression.</li>
+                <li>Compare against OLS, Lasso and Ridge fitted on the full 75% of development rows, strong nonlinear models and direct residual regression.</li>
                 <li>Split by time, group or location where the data calls for it, and keep a final untouched test set.</li>
                 <li>Test a version that learns its own step size and skips the correction when the expected benefit is small.</li>
               </ol>
@@ -282,14 +298,16 @@ export default function ProposalPage() {
           <div>
             <h3>License</h3>
             <p>
-              The research software is licensed under the MIT License. The written proposal, figures and results are
-              © 2026 {profile.name}, all rights reserved; you are welcome to cite them. The datasets belong to their own publishers.
+              The research proposal is © 2026 {profile.name} and published under
+              the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</a> license
+              (CC BY 4.0): you may share and adapt it if you give credit. The research software is licensed under the MIT License.
+              The datasets keep the terms of their own publishers.
             </p>
             <details className="paper-details">
               <summary>Read the MIT License</summary>
               <pre>{license}</pre>
             </details>
-            <p>This research was developed with AI assistance, including code, manuscript preparation and checking of the mathematics and results.</p>
+            <p>This research was developed with AI assistance, including code, manuscript preparation and checking of the mathematics and results. Those checks are not independent scientific validation.</p>
           </div>
           <div>
             <h3>References</h3>
